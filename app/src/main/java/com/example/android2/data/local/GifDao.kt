@@ -17,4 +17,7 @@ interface GifDao {
 
     @Query("DELETE FROM gifs")
     suspend fun clearGifs()
+
+    @Query("SELECT * FROM gifs WHERE id = :id LIMIT 1")
+    suspend fun getGifById(id: String): GifEntity?
 }

@@ -28,4 +28,8 @@ class GiphyRepository(
             pagingSourceFactory = pagingSourceFactory
         ).flow
     }
+
+    suspend fun getGifById(id: String): GifEntity? {
+        return database.gifDao().getGifById(id)
+    }
 }
